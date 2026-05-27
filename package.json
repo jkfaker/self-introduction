@@ -6,9 +6,10 @@
   "scripts": {
     "dev": "vite",
     "build": "vue-tsc && vite build",
-    "preview": "vite preview",
+    "preview": "npm run build && wrangler dev",
     "test:unit": "vitest run",
-    "test:e2e": "node scripts/run-e2e.js"
+    "test:e2e": "node scripts/run-e2e.js",
+    "deploy": "npm run build && wrangler deploy"
   },
   "dependencies": {
     "canvas-confetti": "^1.9.3",
@@ -17,6 +18,7 @@
     "vue-router": "^4.3.2"
   },
   "devDependencies": {
+    "@cloudflare/vite-plugin": "^1.39.0",
     "@types/canvas-confetti": "^1.6.4",
     "@types/node": "^20.12.12",
     "@vitejs/plugin-vue": "^5.0.4",
@@ -28,6 +30,7 @@
     "typescript": "^5.4.5",
     "vite": "^6.0.0",
     "vitest": "^1.6.0",
-    "vue-tsc": "^2.0.19"
+    "vue-tsc": "^2.0.19",
+    "wrangler": "^4.95.0"
   }
 }
